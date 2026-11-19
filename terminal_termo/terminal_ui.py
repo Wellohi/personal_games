@@ -24,8 +24,8 @@ class TerminalUI:
         print("\n")
         # Determine max attempts based on the first history's intended limit
         # In Duo mode we might have more, but we'll handle it dynamically
-        max_attempts = 6 if len(histories) == 1 else 9
-
+        max_attempts = 6 if len(histories) == 1 else 7 if len(histories) == 2 else 9
+        
         # To display side-by-side, we iterate by attempt index
         for i in range(max_attempts):
             row_output = ""

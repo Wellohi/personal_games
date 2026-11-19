@@ -54,8 +54,8 @@ def main():
     # 1. Game Mode Selection
     print("\nChoose Game Mode:")
     print("1. Classic (1 word, 6 tries)")
-    print("2. Duo (2 words, 9 tries)")
-    print("3. Quarteto (4 words, 12 tries)")
+    print("2. Duo (2 words, 7 tries)")
+    print("3. Quarteto (4 words, 9 tries)")
 
     while True:
         try:
@@ -81,10 +81,10 @@ def main():
         max_attempts = 6
     elif mode_choice == 2:
         targets = random.sample(word_list, 2)
-        max_attempts = 9
+        max_attempts = 7
     else: # Quarteto
         targets = random.sample(word_list, 4)
-        max_attempts = 12
+        max_attempts = 9
 
     # Reset screen after setup for a clean game
     TerminalUI.clear_screen()
