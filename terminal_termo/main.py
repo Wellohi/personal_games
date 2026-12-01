@@ -91,7 +91,7 @@ def main():
     TerminalUI.print_header()
 
     attempts = 0
-    histories = [[] for _ in targets] # One history list per target word
+    histories = [[]for _ in targets] # One history list per target word
     keyboard_state = {} # Track state of each letter: 'green', 'yellow', 'gray', 'none'
 
     while attempts < max_attempts:

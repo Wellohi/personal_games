@@ -8,6 +8,7 @@ class TerminalUI:
     RESET = '\033[0m'
     BOLD = '\033[1m'
     DIM = '\033[2m'
+    BROWN = '\033[38;5;130m'  # Marrom (ANSI 256-colors)
 
 
     @staticmethod
@@ -22,11 +23,11 @@ class TerminalUI:
         each history is a list of tuples (guess, result)
         """
         print("\n")
-        # Determine max attempts based on the first history's intended limit
-        # In Duo mode we might have more, but we'll handle it dynamically
         max_attempts = 6 if len(histories) == 1 else 7 if len(histories) == 2 else 9
+        b_open = f"{TerminalUI.BROWN}[{TerminalUI.RESET}"
+        b_close = f"{TerminalUI.BROWN}]{TerminalUI.RESET}"
+        empty_word = f"{b_open} {b_close}" * 5
         
-        # To display side-by-side, we iterate by attempt index
         for i in range(max_attempts):
             row_output = ""
             for h in histories:
@@ -40,10 +41,10 @@ class TerminalUI:
                             c = TerminalUI.YELLOW
                         else:
                             c = TerminalUI.GRAY
-                        word_output += f"{c}[{char}]{TerminalUI.RESET} "
-                    row_output += word_output + "    " # Space between words
+                        word_output += f"{b_open}{c}{char}{TerminalUI.RESET}{b_close}"
+                    row_output += word_output + "   "
                 else:
-                    row_output += "[ ] [ ] [ ] [ ] [ ]    "
+                    row_output += empty_word + "   "
             print(row_output)
         print("")
 
